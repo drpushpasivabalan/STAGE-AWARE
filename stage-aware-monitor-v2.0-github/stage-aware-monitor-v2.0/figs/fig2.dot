@@ -1,0 +1,14 @@
+digraph G {
+  graph [rankdir=LR, fontname="Liberation Serif", nodesep=0.7, ranksep=1.5, bgcolor="white", pad=0.15, dpi=300];
+  node [shape=box, style="rounded,filled", fontname="Liberation Serif", fontsize=11, color="#52514e", penwidth=1.1, margin="0.15,0.08"];
+  edge [color="#52514e", fontname="Liberation Serif", fontsize=9.5, arrowsize=0.7];
+  T0 [label="TIER 0  (watch)\n60-s counters, coarse events\n9.1 µs / device-tick", fillcolor="#f3f2ef"];
+  T1 [label="TIER 1  (screen)\nper-flow records, fine events\n129.4 µs / device-tick", fillcolor="#e3eefb"];
+  T2 [label="TIER 2  (inspect)\nflow timing + classifier, alerts\n226.3 µs / device-tick", fillcolor="#c9ddf6"];
+  T0 -> T1 [label="Eq. (8): max eₛ ≥ θ₁\n(audit tick: one tick, not held)"];
+  T1 -> T2 [label="Eq. (7): π ≥ θ₂ or eₛ ≥ κₛ"];
+  T0 -> T2 [label="Eq. (7) from coarse events,\ne.g. c_down: e₁ = 0.35 ≥ κ₁", constraint=false];
+  T2 -> T1 [label="Eq. (7) false (band ηθ₂)\nfor H ticks", style=dashed];
+  T1 -> T0 [label="Eq. (8) false (band ηθ₁)\nfor H ticks", style=dashed];
+  T2 -> T1 [label="budget: lower-priority\ndevice downgraded", style=dotted, color="#eb6834", fontcolor="#a3401a"];
+}

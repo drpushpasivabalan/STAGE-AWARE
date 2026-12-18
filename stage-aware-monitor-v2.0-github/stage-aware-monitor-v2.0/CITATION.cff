@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you use this code or these results, please cite the article below."
+title: "Stage-Aware Self-Adaptive Security Monitoring for IoT Edge Gateways: reproduction package"
+version: "2.0"
+date-released: "2026-12-18"
+license: MIT
+type: software
+authors:
+  - family-names: "R"
+    given-names: "Pushpalakshmi"
+    orcid: "https://orcid.org/0000-0003-0672-9209"
+    affiliation: "Vellore Institute of Technology, Vellore, India"
+keywords:
+  - Internet of Things
+  - intrusion detection
+  - self-adaptive systems
+  - MAPE-K
+  - edge gateway
+preferred-citation:
+  type: article
+  title: "Stage-Aware Self-Adaptive Security Monitoring for Internet of Things Edge Gateways under Processing Budgets"
+  authors:
+    - family-names: "R"
+      given-names: "Pushpalakshmi"
+      orcid: "https://orcid.org/0000-0003-0672-9209"
+  journal: "International Journal of Intelligent Engineering and Systems"
+  year: 2026

@@ -1,0 +1,22 @@
+digraph G {
+  graph [rankdir=TB, fontname="Liberation Serif", nodesep=0.3, ranksep=0.4, bgcolor="white", pad=0.15, dpi=300, newrank=true];
+  node [shape=box, style="rounded,filled", fontname="Liberation Serif", fontsize=11, color="#52514e", fillcolor="#f3f2ef", penwidth=1.0, margin="0.12,0.06"];
+  edge [color="#52514e", fontname="Liberation Serif", fontsize=9.5, arrowsize=0.7];
+  subgraph cluster_dev { label="IoT devices on the LAN (encrypted traffic, metadata only)"; fontsize=11; style="rounded,dashed"; color="#9a9893";
+    d1 [label="IP camera"]; d2 [label="Sensor / smart plug"]; d3 [label="Hub"]; d4 [label="Media device"]; }
+  subgraph cluster_gw { label="Edge gateway"; fontsize=12; style="rounded"; color="#2a78d6"; penwidth=1.4;
+    mon [label="MONITOR\nTier 0: 60-s counters\nTier 1: per-flow records\nTier 2: + flow timing, windows", fillcolor="#e3eefb"];
+    ana [label="ANALYSE\n13-event lexicon\nnoisy-OR stage evidence eₛ(t)\norder gates → risk index π(t)", fillcolor="#e3eefb"];
+    pla [label="PLAN\nrequested tier + hysteresis\ncharge audit ticks, then\nallocate total budget (Eq. 9)", fillcolor="#e3eefb"];
+    exe [label="EXECUTE\nset tiers for next tick\n(audit ticks inside the cap)", fillcolor="#e3eefb"];
+    kb  [label="KNOWLEDGE: device baselines · stage model · tier costs · budget B · trained models", fillcolor="#fdf0e6", color="#eb6834"];
+    det [label="DETECTOR (tier 2 only)\ngradient-boosted classifier", fillcolor="#fdf0e6", color="#eb6834"];
+    {rank=same; mon; ana; pla; exe;}
+  }
+  out [label="Alert → owner / ISP security operations\n(quarantine, block)"];
+  {d1 d2 d3 d4} -> mon;
+  mon -> ana -> pla -> exe;
+  exe -> mon [label="  tier per device", style=dashed, constraint=false];
+  ana -> kb [dir=both, style=dotted]; pla -> kb [dir=both, style=dotted];
+  mon -> det [label=" tier-2 features"]; det -> out;
+}

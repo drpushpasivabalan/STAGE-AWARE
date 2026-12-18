@@ -1,0 +1,17 @@
+{
+ "seed": 3000,
+ "trace": 336,
+ "dtype": "camera",
+ "t0": 693,
+ "t1": 739,
+ "t2": 907,
+ "t3": 1142,
+ "first_tier1_after_t0": 709,
+ "first_tier2_after_t0": 740,
+ "alert": 740,
+ "threshold": 7.410773105220869e-05,
+ "score_at_alert": 0.9999832510948181,
+ "tier2_streak_at_alert": 1,
+ "lead_min": 67.0,
+ "delay_min": 0.16666666666666666
+}
